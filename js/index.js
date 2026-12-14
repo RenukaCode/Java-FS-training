@@ -204,7 +204,37 @@ function getData(){
 async function showData(){                              // async makes this function return a Promise
     document.getElementById("res2").innerHTML = "Loading...";
     const datas = await getData();                        // await pauses this function until getData() Promise resolves
-            // After 2 seconds, the returned value is stored in data
+                                                          // After 2 seconds, the returned value is stored in data
     document.getElementById("res2").innerHTML=datas;
 }
 document.getElementById("btn5").addEventListener("click", showData);
+
+
+
+// Fetch API example
+async function getStudents(){
+    try{
+        const response = await fetch("https://jsonplaceholder.typicode.com/users");
+        if(!response.ok){                                     // Checks whether the HTTP response was successful
+            throw new Error("Failed to fetch students");     // Throws an error if the request fails
+        }
+        const data = await response.json();                 // Converts the API response into JavaScript JSON data
+        const container = document.getElementById("students");
+        container.innerHTML = "";                         // Clears previous student data before displaying new data
+        data.forEach((student) => {                       // Loops through each student object received from the API
+            const card = document.createElement("div");           // Creates a new div for each student
+
+            const heading = document.createElement("h3");
+            heading.textContent = student.name;
+            const email = document.createElement("p");
+            email.textContent = student.email;
+            card.append(heading, email);
+            container.appendChild(card);                  // Adds the student card to the main container
+        });
+    }
+    catch(error){                  // Executes if any error occurs inside the try block
+        console.log("Error: ", error.message);
+        document.getElementById("students").textContent = "Unable to load student data";        // Displays an error message on the webpage
+    }
+}
+document.getElementById("btn6").addEventListener("click", getStudents);           // Calls getStudents() when the button is clicked
